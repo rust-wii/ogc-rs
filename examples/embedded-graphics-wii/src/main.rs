@@ -31,7 +31,9 @@ extern "C" fn main(_argc: isize, _argv: *const *const u8) -> isize {
         .as_wpad()
         .set_data_format(WPadDataFormat::ButtonsAccelIR);
 
-    //Console::init(fb, &config);
+    // NOTE: both the application and the console will have mutable access to the framebuffer
+    Console::init(&mut fb, &config);
+    
     video::configure(&config);
     video::set_next_framebuffer(&fb);
     video::set_black(true);

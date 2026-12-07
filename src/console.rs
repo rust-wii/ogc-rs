@@ -14,7 +14,7 @@ pub struct Console;
 /// Implementation of the console service.
 impl Console {
     /// Initializes the console subsystem with the given framebuffer and render config.
-    pub fn init(mut fb: Buf32, render_config: &RenderConfig) -> Self {
+    pub fn init(fb: &mut Buf32, render_config: &RenderConfig) -> Self {
         unsafe {
             ffi::CON_Init(
                 fb.as_mut_ptr().cast(),
@@ -26,7 +26,6 @@ impl Console {
             );
         }
 
-        core::mem::forget(fb);
         Self
     }
 
